@@ -1,0 +1,7 @@
+node_modules
+.pnp*
+dist
+coverage
+apps/backend/dist
+apps/frontend/.next
+apps/frontend/out
