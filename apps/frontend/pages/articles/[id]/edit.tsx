@@ -3,20 +3,16 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { useMutation } from '@apollo/client';
 import { useRouter } from 'next/router';
-import { ARTICLE_QUERY, ARTICLES_QUERY } from '../../../graphql/queries';
-import { UPDATE_ARTICLE_MUTATION } from '../../../graphql/mutations';
-import { ArticleForm } from '../../../components/ArticleForm';
-import { PageLayout } from '../../../components/PageLayout';
-import { initializeApollo } from '../../../lib/apolloClient';
-import { DEFAULT_ARTICLE_LIMIT } from '../../../constants/articles';
+import { ARTICLE_QUERY, ARTICLES_QUERY } from '@/graphql/queries';
+import { UPDATE_ARTICLE_MUTATION } from '@/graphql/mutations';
+import { ArticleForm } from '@/components/ArticleForm';
+import { PageLayout } from '@/components/PageLayout';
+import { initializeApollo } from '@/lib/apolloClient';
+import { DEFAULT_ARTICLE_LIMIT } from '@/constants/articles';
+import { Article, ArticleFormValues } from '@/types/article';
 
 interface EditArticleProps {
-  article: {
-    id: string;
-    title: string;
-    content: string;
-    imageUrl?: string | null;
-  };
+  article: Article;
 }
 
 export default function EditArticlePage({ article }: EditArticleProps) {
@@ -26,15 +22,15 @@ export default function EditArticlePage({ article }: EditArticleProps) {
   const [updateArticle, { loading }] = useMutation(UPDATE_ARTICLE_MUTATION, {
     refetchQueries: [
       { query: ARTICLE_QUERY, variables: { id: article.id } },
-      { query: ARTICLES_QUERY, variables: { limit: DEFAULT_ARTICLE_LIMIT } }
+      { query: ARTICLES_QUERY, variables: { limit: DEFAULT_ARTICLE_LIMIT, offset: 0 } }
     ]
   });
 
-  const handleSubmit = async (values: { title: string; content: string; imageUrl?: string | null }) => {
+  const handleSubmit = async (values: ArticleFormValues) => {
     setServerError(null);
     try {
       await updateArticle({ variables: { id: article.id, input: values } });
-      router.push(`/article/${article.id}`);
+      router.push(`/articles/${article.id}`);
     } catch (error: any) {
       setServerError(error.message ?? 'Unable to update article');
     }
@@ -44,7 +40,7 @@ export default function EditArticlePage({ article }: EditArticleProps) {
     <PageLayout
       title={`Edit: ${article.title}`}
       actions={
-        <Link className="link" href={`/article/${article.id}`}>
+        <Link className="link" href={`/articles/${article.id}`}>
           ← Back to details
         </Link>
       }

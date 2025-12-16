@@ -9,7 +9,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@apollo/client": "^3.9.11",
+    "@apollo/client": "3.13.1",
     "cross-fetch": "^4.0.0",
     "graphql": "^16.8.1",
     "next": "14.2.3",

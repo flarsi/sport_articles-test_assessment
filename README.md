@@ -37,6 +37,7 @@ pnpm install
    ```
    pnpm --filter backend prisma:seed
    ```
+   This reads `apps/backend/prisma/sports-articles.csv`, so adjust that file to seed different content.
 
 ## Running apps
 Run both (backend + frontend):
@@ -56,9 +57,9 @@ pnpm --filter frontend dev
 ## Features
 - Backend GraphQL API (`/graphql`) with Article CRUD, validation, soft delete, Prisma ORM.
 - Frontend Next.js SSR pages:
-  - `/` list with initial SSR batch, client-side infinite load and CRUD actions.
-  - `/article/[id]` detail page via SSR.
-  - `/articles/create`, `/articles/[id]/edit` forms with validation + error handling.
+  - `/articles` list with initial SSR batch, client-side infinite load and CRUD actions (root `/` redirects here).
+  - `/articles/[id]` detail page via SSR.
+  - `/articles/new`, `/articles/[id]/edit` forms with validation + error handling.
 - Shared tooling: ESLint, Prettier, TypeScript base config, `.nvmrc`.
 
 ## Project structure

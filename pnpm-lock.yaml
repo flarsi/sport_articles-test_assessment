@@ -22,6 +22,9 @@ importers:
       cors:
         specifier: ^2.8.5
         version: 2.8.5
+      csv-parse:
+        specifier: ^5.5.4
+        version: 5.6.0
       dotenv:
         specifier: ^16.4.5
         version: 16.6.1
@@ -72,8 +75,8 @@ importers:
   apps/frontend:
     dependencies:
       '@apollo/client':
-        specifier: ^3.9.11
-        version: 3.14.0(@types/react@18.3.27)(graphql@16.12.0)(react-dom@18.2.0)(react@18.2.0)
+        specifier: 3.13.1
+        version: 3.13.1(@types/react@18.3.27)(graphql@16.12.0)(react-dom@18.2.0)(react@18.2.0)
       cross-fetch:
         specifier: ^4.0.0
         version: 4.1.0
@@ -122,7 +125,7 @@ packages:
       graphql: 16.12.0
     dev: false
 
-  /@apollo/client@3.14.0(@types/react@18.3.27)(graphql@16.12.0)(react-dom@18.2.0)(react@18.2.0):
+  /@apollo/client@3.13.1(@types/react@18.3.27)(graphql@16.12.0)(react-dom@18.2.0)(react@18.2.0):
     resolution: {integrity: sha512-0YQKKRIxiMlIou+SekQqdCo0ZTHxOcES+K8vKB53cIDpwABNR0P0yRzPgsbgcj3zRJniD93S/ontsnZsCLZrxQ==}
     peerDependencies:
       graphql: ^15.0.0 || ^16.0.0
@@ -1650,6 +1653,10 @@ packages:
 
   /csstype@3.2.3:
     resolution: {integrity: sha512-z1HGKcYy2xA8AGQfwrn0PAy+PB7X/GSj3UVJW9qKyn43xWa+gl5nXmU4qqLMRzWVLFC8KusUX8T/0kCiOYpAIQ==}
+
+  /csv-parse@5.6.0:
+    resolution: {integrity: sha512-l3nz3euub2QMg5ouu5U09Ew9Wf6/wQ8I++ch1loQ0ljmzhmfZYrH9fflS22i/PQEvsPvxCwxgz5q7UB8K1JO4Q==}
+    dev: false
 
   /damerau-levenshtein@1.0.8:
     resolution: {integrity: sha512-sdQSFB7+llfUcQHUQO3+B8ERRj0Oa4w9POWMI/puGtuf7gFywGmkaLCElnudfTiKZV+NvHqL0ifzdrI8Ro7ESA==}

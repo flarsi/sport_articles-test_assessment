@@ -1,19 +1,13 @@
 import { GetServerSideProps } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { ARTICLE_QUERY } from '../../graphql/queries';
-import { initializeApollo } from '../../lib/apolloClient';
-import { PageLayout } from '../../components/PageLayout';
+import { ARTICLE_QUERY } from '@/graphql/queries';
+import { initializeApollo } from '@/lib/apolloClient';
+import { PageLayout } from '@/components/PageLayout';
+import { Article } from '@/types/article';
 
 interface ArticlePageProps {
-  article: {
-    id: string;
-    title: string;
-    content: string;
-    imageUrl?: string | null;
-    createdAt: string;
-    updatedAt: string;
-  };
+  article: Article;
 }
 
 export default function ArticleDetails({ article }: ArticlePageProps) {
@@ -34,7 +28,7 @@ export default function ArticleDetails({ article }: ArticlePageProps) {
           </div>
         )}
         <p>{article.content}</p>
-        <Link className="link" href="/">
+        <Link className="link" href="/articles">
           ← Back to list
         </Link>
       </div>

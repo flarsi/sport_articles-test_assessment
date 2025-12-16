@@ -1,10 +1,5 @@
 import { FormEvent, useState } from 'react';
-
-type ArticleFormValues = {
-  title: string;
-  content: string;
-  imageUrl?: string | null;
-};
+import { ArticleFormValues } from '@/types/article';
 
 interface ArticleFormProps {
   initialValues?: ArticleFormValues;

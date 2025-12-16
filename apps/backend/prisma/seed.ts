@@ -1,25 +1,38 @@
+import { readFileSync } from 'fs';
+import path from 'path';
+import { parse } from 'csv-parse/sync';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
-const seedData = [
-  {
-    title: 'Historic Championship Win',
-    content:
-      'In a nail-biting final, the underdogs secured a historic championship win with a buzzer beater.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1517649763962-0c623066013b?auto=format&fit=crop&w=1200&q=80'
-  },
-  {
-    title: 'Rookie Sets New Record',
-    content:
-      'A rookie point guard broke the franchise assist record in his first season, dazzling crowds all year.',
-    imageUrl:
-      'https://images.unsplash.com/photo-1508609349937-5ec4ae374ebf?auto=format&fit=crop&w=1200&q=80'
-  }
-];
+type CsvRow = {
+  title: string;
+  content: string;
+  createdAt?: string;
+  imageUrl?: string;
+};
+
+function loadSeedData() {
+  const csvPath = path.resolve(__dirname, 'sports-articles.csv');
+  const fileContent = readFileSync(csvPath, 'utf-8');
+
+  const records = parse(fileContent, {
+    columns: true,
+    skip_empty_lines: true,
+    trim: true
+  }) as CsvRow[];
+
+  return records.map((record) => ({
+    title: record.title,
+    content: record.content,
+    imageUrl: record.imageUrl || null,
+    createdAt: record.createdAt ? new Date(record.createdAt) : undefined
+  }));
+}
 
 async function main() {
+  const seedData = loadSeedData();
+
   await prisma.article.deleteMany();
   await prisma.article.createMany({ data: seedData });
 }
